@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>MACAIA IA ASSISTANCE</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <section id="auth-modal" class="overlay">
+    <form class="auth-box" id="auth-form">
+      <h1>MACAIA IA ASSISTANCE</h1>
+      <p class="muted center">A tua assistente digital</p>
+      <label for="auth-name">Nome</label><input id="auth-name" autocomplete="name" required placeholder="O teu nome">
+      <label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nome@exemplo.com">
+      <label for="auth-password">Palavra-passe</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="4" placeholder="Pelo menos 4 caracteres">
+      <p class="muted small">Demonstração local: os dados ficam guardados apenas neste dispositivo. Não é uma autenticação segura.</p>
+      <button class="primary" type="submit">Entrar na demonstração</button>
+    </form>
+  </section>
+
+  <section id="profile-modal" class="overlay hidden">
+    <form class="auth-box" id="profile-form">
+      <h2>Meu perfil</h2>
+      <div class="avatar-preview" id="profile-avatar-preview">👤</div>
+      <input id="profile-avatar-input" type="file" accept="image/*">
+      <label for="profile-name-input">Nome apresentado</label><input id="profile-name-input" required maxlength="60">
+      <label for="profile-memory-textarea">Preferências para esta demonstração</label><textarea id="profile-memory-textarea" rows="3" maxlength="500"></textarea>
+      <div class="actions"><button class="primary" type="submit">Guardar</button><button class="secondary" type="button" id="close-profile-btn">Fechar</button></div>
+    </form>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <button id="sidebar-profile-btn" class="profile-button"><span id="sidebar-avatar" class="avatar">M</span><span id="sidebar-username">Utilizador</span></button>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-target="chat-panel">💬 Chat</button>
+        <button class="nav-btn" data-target="images-panel">🎨 Imagens e voz</button>
+        <button class="nav-btn" data-target="updates-panel">🚀 Atualizações</button>
+        <button class="nav-btn hidden" data-target="master-panel" id="master-nav-btn">👑 Painel de demonstração</button>
+      </nav>
+      <div class="sidebar-bottom"><div id="user-info" class="muted small"></div><button id="logout-btn" class="nav-btn logout">Terminar sessão</button></div>
+    </aside>
+    <main>
+      <header><h2 id="panel-title">Chat</h2><span id="connection-status" class="status">A verificar ligação…</span></header>
+      <section id="chat-panel" class="panel active chat-container">
+        <div id="messages-list" class="messages-list"><div class="message ai">Olá! Sou a MACAIA IA ASSISTANCE. Posso ajudar com explicações, ideias e pesquisa introdutória.</div></div>
+        <form id="chat-form" class="chat-input-area"><input id="chat-input" maxlength="2000" placeholder="Escreve a tua pergunta…" autocomplete="off" required><button class="primary" type="submit">Enviar</button></form>
+      </section>
+      <section id="images-panel" class="panel">
+        <h2>Conteúdos visuais e narração</h2><p class="muted">A geração de imagem depende de um serviço externo e de ligação à internet.</p>
+        <label for="media-prompt">Descreve o que pretendes</label><textarea id="media-prompt" rows="3" maxlength="500" placeholder="Ex.: uma cidade futurista em Luanda ao pôr do sol"></textarea>
+        <div class="actions"><button class="primary" id="generate-image-btn" type="button">Gerar imagem</button><button class="secondary" id="generate-video-btn" type="button">Ouvir narração</button></div>
+        <div id="media-output" class="media-output" aria-live="polite">O resultado aparecerá aqui.</div>
+      </section>
+      <section id="updates-panel" class="panel"><h2>Centro de atualizações</h2><div id="updates-list" class="updates-list">A carregar…</div></section>
+      <section id="master-panel" class="panel"><h2>Painel local de demonstração</h2><p class="warning">Este painel não é seguro para produção. Não apresenta estatísticas globais nem processa pagamentos. O controlo de acesso por e-mail no navegador pode ser contornado.</p><p>Estado da subscrição de demonstração: <strong>não disponível</strong>.</p></section>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>

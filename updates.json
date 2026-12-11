@@ -1,0 +1,20 @@
+[
+  {
+    "version": "2.0.0",
+    "title": "Revisão de estabilidade e transparência",
+    "date": "2026-12-12",
+    "description": "Interface adaptada a dispositivos móveis, validação básica de formulários, tratamento de erros e descrição honesta das funcionalidades de demonstração."
+  },
+  {
+    "version": "1.2.0",
+    "title": "Pesquisa introdutória e geração de imagem",
+    "date": "2025-02-25",
+    "description": "Pesquisa na Wikipédia, tentativa de geração de imagens por serviço externo e narração através das funcionalidades de voz do navegador."
+  },
+  {
+    "version": "1.0.0",
+    "title": "Versão inicial",
+    "date": "2025-02-01",
+    "description": "Primeira versão da demonstração MACAIA IA ASSISTANCE."
+  }
+]

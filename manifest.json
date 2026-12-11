@@ -1,0 +1,10 @@
+{
+  "name": "MACAIA IA ASSISTANCE",
+  "short_name": "Macaia IA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "description": "Demonstração de assistente digital MACAIA."
+}
